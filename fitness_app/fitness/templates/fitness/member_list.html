@@ -1,0 +1,50 @@
+{% extends 'fitness/base.html' %}
+
+{% block title %}A'zolar ro'yxati{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>👥 Klub a'zolari</h1>
+    <a href="{% url 'member_create' %}" class="btn btn-primary">➕ Yangi a'zo qo'shish</a>
+</div>
+
+{% if members %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ism</th>
+            <th>Telefon</th>
+            <th>A'zolik turi</th>
+            <th>Trener</th>
+            <th>Amallar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for member in members %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><a href="{% url 'member_detail' member.pk %}">{{ member.name }}</a></td>
+            <td>{{ member.phone }}</td>
+            <td><span class="badge">{{ member.get_membership_type_display }}</span></td>
+            <td>
+                {% if member.trainer %}
+                <a href="{% url 'trainer_detail' member.trainer.pk %}">{{ member.trainer.name }}</a>
+                {% else %}
+                <span style="color:#888;">Biriktirilmagan</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="actions">
+                    <a href="{% url 'member_update' member.pk %}" class="btn btn-sm btn-warning">✏️ Tahrirlash</a>
+                    <a href="{% url 'member_delete' member.pk %}" class="btn btn-sm btn-danger">🗑️ O'chirish</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">Hozircha a'zolar yo'q. Yangi a'zo qo'shing!</p>
+{% endif %}
+{% endblock %}

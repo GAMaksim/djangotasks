@@ -1,0 +1,62 @@
+{% extends 'fitness/base.html' %}
+{% load static %}
+
+{% block title %}Trenerlar ro'yxati{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🏋️ Trenerlar ro'yxati</h1>
+    <a href="{% url 'trainer_create' %}" class="btn btn-primary">➕ Yangi trener qo'shish</a>
+</div>
+
+{% if trainers %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Rasm</th>
+            <th>Ism</th>
+            <th>Mutaxassislik</th>
+            <th>Tajriba (yil)</th>
+            <th>Amallar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trainer in trainers %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>
+                {% if trainer.image %}
+                <img src="{{ trainer.image.url }}" alt="{{ trainer.name }}" style="width:42px;height:42px;object-fit:cover;border-radius:50%;vertical-align:middle;">
+                {% else %}
+                <span style="color:#aaa;">—</span>
+                {% endif %}
+            </td>
+            <td><a href="{% url 'trainer_detail' trainer.pk %}">{{ trainer.name }}</a></td>
+            <td>{{ trainer.specialty|default:"—" }}</td>
+            <td>{{ trainer.experience }}</td>
+            <td>
+                <div class="actions">
+                    <a href="{% url 'trainer_update' trainer.pk %}" class="btn btn-sm btn-warning">✏️ Tahrirlash</a>
+                    <a href="{% url 'trainer_delete' trainer.pk %}" class="btn btn-sm btn-danger">🗑️ O'chirish</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">Hozircha trenerlar yo'q. Yangi trener qo'shing!</p>
+{% endif %}
+
+<!-- STATIC FAYLLAR: rasm va video -->
+<div class="media-section">
+    <h2>📸 Galereya</h2>
+    <img src="{% static 'images/me.jpg' %}" alt="Mening suratim">
+    <img src="{% static 'images/jdu_logo.png' %}" alt="JDU logotipi">
+    <video controls>
+        <source src="{% static 'videos/intro.mp4' %}" type="video/mp4">
+        Brauzeringiz video'ni qo'llab-quvvatlamaydi.
+    </video>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'fitness/base.html' %}
+
+{% block title %}{{ trainer.name }} — Trener{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🏋️ {{ trainer.name }}</h1>
+    <div class="actions">
+        <a href="{% url 'trainer_update' trainer.pk %}" class="btn btn-sm btn-warning">✏️ Tahrirlash</a>
+        <a href="{% url 'trainer_delete' trainer.pk %}" class="btn btn-sm btn-danger">🗑️ O'chirish</a>
+    </div>
+</div>
+
+<div class="card">
+    {% if trainer.image %}
+    <div style="margin-bottom: 16px;">
+        <img src="{{ trainer.image.url }}" alt="{{ trainer.name }}" style="max-width: 320px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+    </div>
+    {% endif %}
+    <p class="info"><span class="label">Mutaxassislik:</span> {{ trainer.specialty|default:"Ko'rsatilmagan" }}</p>
+    <p class="info"><span class="label">Tajriba:</span> {{ trainer.experience }} yil</p>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+    <p class="info"><span class="label">Biriktirilgan a'zolar ({{ trainer.members.count }}):</span></p>
+    {% if trainer.members.all %}
+        <ul style="margin-left: 20px; margin-bottom: 16px;">
+            {% for m in trainer.members.all %}
+            <li><a href="{% url 'member_detail' m.pk %}">{{ m.name }}</a> — {{ m.get_membership_type_display }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color:#888; margin-bottom: 16px;">Biriktirilgan a'zolar yo'q.</p>
+    {% endif %}
+
+    <p class="info"><span class="label">Mashg'ulotlari ({{ trainer.sessions.count }}):</span></p>
+    {% if trainer.sessions.all %}
+        <ul style="margin-left: 20px;">
+            {% for s in trainer.sessions.all %}
+            <li><a href="{% url 'session_detail' s.pk %}">{{ s.title }}</a> ({{ s.date }} {{ s.time|time:"H:i" }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color:#888;">Mashg'ulotlar yo'q.</p>
+    {% endif %}
+
+    <a href="{% url 'trainer_list' %}" class="back-link">← Ro'yxatga qaytish</a>
+</div>
+{% endblock %}

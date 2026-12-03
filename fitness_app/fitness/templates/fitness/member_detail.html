@@ -1,0 +1,42 @@
+{% extends 'fitness/base.html' %}
+
+{% block title %}{{ member.name }} — A'zo{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>👤 {{ member.name }}</h1>
+    <div class="actions">
+        <a href="{% url 'member_update' member.pk %}" class="btn btn-sm btn-warning">✏️ Tahrirlash</a>
+        <a href="{% url 'member_delete' member.pk %}" class="btn btn-sm btn-danger">🗑️ O'chirish</a>
+    </div>
+</div>
+
+<div class="card">
+    <p class="info"><span class="label">Telefon:</span> {{ member.phone }}</p>
+    <p class="info"><span class="label">Email:</span> {{ member.email|default:"Ko'rsatilmagan" }}</p>
+    <p class="info"><span class="label">A'zolik turi:</span> <span class="badge">{{ member.get_membership_type_display }}</span></p>
+    <p class="info">
+        <span class="label">Shaxsiy trener:</span>
+        {% if member.trainer %}
+        <a href="{% url 'trainer_detail' member.trainer.pk %}">{{ member.trainer.name }}</a>
+        {% else %}
+        Biriktirilmagan
+        {% endif %}
+    </p>
+    <p class="info"><span class="label">A'zo bo'lgan sana:</span> {{ member.joined_at }}</p>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+    <p class="info"><span class="label">Qatnashadigan mashg'ulotlar ({{ member.sessions.count }}):</span></p>
+    {% if member.sessions.all %}
+        <ul style="margin-left: 20px;">
+            {% for s in member.sessions.all %}
+            <li><a href="{% url 'session_detail' s.pk %}">{{ s.title }}</a> — {{ s.date }} {{ s.time|time:"H:i" }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color:#888;">Hozircha mashg'ulotlarga yozilmagan.</p>
+    {% endif %}
+
+    <a href="{% url 'member_list' %}" class="back-link">← Ro'yxatga qaytish</a>
+</div>
+{% endblock %}

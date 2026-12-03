@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+        h1 { color: #2e7d32; text-align: center; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        label { display: block; margin-top: 16px; font-weight: bold; color: #333; }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 10px; margin-top: 4px;
+            border: 2px solid #ddd; border-radius: 6px;
+            font-size: 16px; box-sizing: border-box;
+        }
+        input:focus { border-color: #2e7d32; outline: none; }
+        button {
+            width: 100%; margin-top: 24px; padding: 12px;
+            background-color: #2e7d32; color: white; border: none;
+            border-radius: 6px; font-size: 16px; cursor: pointer;
+        }
+        button:hover { background-color: #1b5e20; }
+        .errorlist { color: #d32f2f; list-style: none; padding: 0; margin: 8px 0 0 0; }
+        .links { text-align: center; margin-top: 16px; }
+        .links a { color: #2e7d32; text-decoration: none; font-weight: bold; }
+        .links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>🔐 Tizimga kirish</h1>
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <ul class="errorlist">
+                <li>Login yoki parol noto'g'ri!</li>
+            </ul>
+            {% endif %}
+
+            <label for="id_username">Foydalanuvchi nomi</label>
+            <input type="text" name="username" id="id_username" required autofocus>
+
+            <label for="id_password">Parol</label>
+            <input type="password" name="password" id="id_password" required>
+
+            <button type="submit">Kirish</button>
+        </form>
+        <div class="links">
+            <p>Akkountingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a></p>
+        </div>
+    </div>
+</body>
+</html>

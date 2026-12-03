@@ -1,0 +1,46 @@
+{% extends 'fitness/base.html' %}
+
+{% block title %}Mashg'ulotlar ro'yxati{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📅 Mashg'ulotlar jadvali</h1>
+    <a href="{% url 'session_create' %}" class="btn btn-primary">➕ Yangi mashg'ulot qo'shish</a>
+</div>
+
+{% if sessions %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nomi</th>
+            <th>Trener</th>
+            <th>Sana va Vaqt</th>
+            <th>Davomiyligi</th>
+            <th>A'zolar</th>
+            <th>Amallar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for session in sessions %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><a href="{% url 'session_detail' session.pk %}">{{ session.title }}</a></td>
+            <td><a href="{% url 'trainer_detail' session.trainer.pk %}">{{ session.trainer.name }}</a></td>
+            <td>{{ session.date }} | {{ session.time|time:"H:i" }}</td>
+            <td>{{ session.duration_minutes }} daqiqa</td>
+            <td>{{ session.members.count }} kishi</td>
+            <td>
+                <div class="actions">
+                    <a href="{% url 'session_update' session.pk %}" class="btn btn-sm btn-warning">✏️ Tahrirlash</a>
+                    <a href="{% url 'session_delete' session.pk %}" class="btn btn-sm btn-danger">🗑️ O'chirish</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">Hozircha mashg'ulotlar yo'q. Yangi mashg'ulot qo'shing!</p>
+{% endif %}
+{% endblock %}

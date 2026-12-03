@@ -1,0 +1,57 @@
+{% extends 'fitness/base.html' %}
+
+{% block title %}Bosh sahifa — Fitnes Klub{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📊 Fitnes klub boshqaruv tizimi</h1>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>🏋️ Trenerlar</h3>
+        <div class="stat-number">{{ trainers_count }}</div>
+        <a href="{% url 'trainer_list' %}" class="btn btn-sm btn-primary">Ro'yxatni ko'rish</a>
+    </div>
+    <div class="stat-card">
+        <h3>👥 A'zolar</h3>
+        <div class="stat-number">{{ members_count }}</div>
+        <a href="{% url 'member_list' %}" class="btn btn-sm btn-primary">Ro'yxatni ko'rish</a>
+    </div>
+    <div class="stat-card">
+        <h3>📅 Mashg'ulotlar</h3>
+        <div class="stat-number">{{ sessions_count }}</div>
+        <a href="{% url 'session_list' %}" class="btn btn-sm btn-primary">Ro'yxatni ko'rish</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color:#2e7d32; margin-bottom:12px;">📅 So'nggi / Rejalashtirilgan mashg'ulotlar</h2>
+    {% if upcoming_sessions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Mashg'ulot</th>
+                <th>Trener</th>
+                <th>Sana</th>
+                <th>Vaqt</th>
+                <th>Davomiyligi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for session in upcoming_sessions %}
+            <tr>
+                <td><a href="{% url 'session_detail' session.pk %}">{{ session.title }}</a></td>
+                <td>{{ session.trainer.name }}</td>
+                <td>{{ session.date }}</td>
+                <td>{{ session.time|time:"H:i" }}</td>
+                <td>{{ session.duration_minutes }} daqiqa</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Hozircha mashg'ulotlar yo'q. Yangi mashg'ulot qo'shing!</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'fitness/base.html' %}
+
+{% block title %}{{ session.title }} — Mashg'ulot{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📅 {{ session.title }}</h1>
+    <div class="actions">
+        <a href="{% url 'session_update' session.pk %}" class="btn btn-sm btn-warning">✏️ Tahrirlash</a>
+        <a href="{% url 'session_delete' session.pk %}" class="btn btn-sm btn-danger">🗑️ O'chirish</a>
+    </div>
+</div>
+
+<div class="card">
+    <p class="info"><span class="label">Trener:</span> <a href="{% url 'trainer_detail' session.trainer.pk %}">{{ session.trainer.name }}</a></p>
+    <p class="info"><span class="label">Sana:</span> {{ session.date }}</p>
+    <p class="info"><span class="label">Boshlanish vaqti:</span> {{ session.time|time:"H:i" }}</p>
+    <p class="info"><span class="label">Davomiyligi:</span> {{ session.duration_minutes }} daqiqa</p>
+    {% if session.description %}
+    <p class="info"><span class="label">Tavsif:</span> {{ session.description }}</p>
+    {% endif %}
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+    <p class="info"><span class="label">Qatnashuvchi a'zolar ({{ session.members.count }}):</span></p>
+    {% if session.members.all %}
+        <ul style="margin-left: 20px;">
+            {% for member in session.members.all %}
+            <li><a href="{% url 'member_detail' member.pk %}">{{ member.name }}</a> ({{ member.phone }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color:#888;">Hozircha a'zolar biriktirilmagan.</p>
+    {% endif %}
+
+    <a href="{% url 'session_list' %}" class="back-link">← Ro'yxatga qaytish</a>
+</div>
+{% endblock %}
