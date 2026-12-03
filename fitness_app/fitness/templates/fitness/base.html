@@ -9,24 +9,32 @@
 </head>
 <body>
     <nav class="navbar">
-        <a href="{% url 'home' %}" class="navbar-brand">🏋️ Fitnes Klub</a>
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <span class="brand-icon">🏋️</span>
+            <span>Fitnes Klub</span>
+        </a>
+
         <div class="nav-links">
-            <a href="{% url 'home' %}">Bosh sahifa</a>
-            <a href="{% url 'trainer_list' %}">Trenerlar</a>
-            <a href="{% url 'member_list' %}">A'zolar</a>
-            <a href="{% url 'session_list' %}">Mashg'ulotlar</a>
+            <a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Bosh sahifa</a>
+            <a href="{% url 'trainer_list' %}" class="{% if '/trainers/' in request.path %}active{% endif %}">Trenerlar</a>
+            <a href="{% url 'member_list' %}" class="{% if '/members/' in request.path %}active{% endif %}">A'zolar</a>
+            <a href="{% url 'session_list' %}" class="{% if '/sessions/' in request.path %}active{% endif %}">Mashg'ulotlar</a>
             <a href="/api/fitness/">API</a>
         </div>
+
         <div class="user-info">
             {% if user.is_authenticated %}
-                <span>👤 {{ user.username }}</span>
+                <div class="user-badge">
+                    <span class="user-avatar">👤</span>
+                    <span>{{ user.username }}</span>
+                </div>
                 <form method="POST" action="{% url 'logout' %}" style="display:inline;">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-danger">Chiqish</button>
+                    <button type="submit" class="btn-logout">Chiqish</button>
                 </form>
             {% else %}
-                <a href="{% url 'login' %}" class="btn btn-sm btn-primary">Kirish</a>
-                <a href="{% url 'register' %}" class="btn btn-sm btn-secondary">Ro'yxatdan o'tish</a>
+                <a href="{% url 'login' %}" class="btn btn-sm btn-nav-login">Kirish</a>
+                <a href="{% url 'register' %}" class="btn btn-sm btn-nav-register">Ro'yxatdan o'tish</a>
             {% endif %}
         </div>
     </nav>

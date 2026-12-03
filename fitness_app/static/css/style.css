@@ -20,41 +20,71 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    background: #1b5e20;
-    padding: 12px 20px;
-    border-radius: 10px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    gap: 16px;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    padding: 14px 24px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 20px rgba(27, 94, 32, 0.22);
 }
 
 .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     color: #ffffff;
     font-size: 20px;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.3px;
     text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.navbar-brand:hover {
+    opacity: 0.9;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    font-size: 18px;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.14);
+    padding: 5px;
+    border-radius: 10px;
 }
 
 .nav-links a {
     color: #e8f5e9;
     text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
 }
 
 .nav-links a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
+}
+
+.nav-links a.active {
+    background-color: #ffffff;
+    color: #1b5e20;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 /* ===== HEADER ===== */
@@ -80,6 +110,59 @@ body {
     gap: 10px;
     color: #ffffff;
     font-size: 14px;
+}
+
+.user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 20px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.user-avatar {
+    font-size: 14px;
+}
+
+.btn-logout {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ef5350;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-logout:hover {
+    background-color: #d32f2f;
+    transform: translateY(-1px);
+}
+
+.btn-nav-login {
+    background-color: #ffffff;
+    color: #1b5e20;
+}
+
+.btn-nav-login:hover {
+    background-color: #e8f5e9;
+}
+
+.btn-nav-register {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-nav-register:hover {
+    background-color: rgba(255, 255, 255, 0.28);
 }
 
 /* ===== TUGMALAR ===== */
