@@ -764,6 +764,43 @@ fitness\test_views.py ....                                               [100%]
 
 ---
 
-## 15-HAFTA — Yakuniy loyiha
+## 15-HAFTA — Yakuniy loyiha (Taqdimotga tayyorgarlik)
 
-> 🔜 Keyingi darsda to'ldiriladi
+> **Loyiha:** Fitnes Klub Tizimi (`fitness_app` / `fitness`) — Variant №12
+
+### ✅ Barcha talablar va bonuslar tekshiruvi
+
+| Talab / Bonus | Holat | Loyihada qayerda |
+|---|:---:|---|
+| Kamida 2 ta bog'liq model (`ForeignKey`) | ✅ | `Trainer` → `Specialty`, `Member` → `Trainer`, `Session` → `Trainer` & `Member` (`ManyToMany`) |
+| To'liq CRUD (ro'yxat, detail, qo'shish, tahrirlash, o'chirish) | ✅ | `Trainer`, `Member`, `Session` modellarining barchasi uchun |
+| Kamida bitta forma (`ModelForm`) | ✅ | `TrainerForm`, `MemberForm`, `SessionForm` (`fitness/forms.py`) |
+| Autentifikatsiya (`register`, `login`/`logout`, `@login_required`) | ✅ | `/login/`, `/logout/`, `/register/` + `@login_required` |
+| Barcha modellar admin panelda | ✅ | `SpecialtyAdmin`, `TrainerAdmin`, `MemberAdmin`, `SessionAdmin` |
+| Git + GitHub + `.gitignore` | ✅ | `https://github.com/GAMaksim/djangotasks.git` |
+| ⭐ **+1 Bonus:** DRF API | ✅ | `/api/fitness/`, `/api/members/`, `/api/sessions/` (`ModelViewSet`) |
+| ⭐ **+1 Bonus:** `pytest` testlari | ✅ | 11 ta test (`test_models.py`, `test_views.py`) |
+| ⭐ **+1 Bonus:** Static fayllar va dizayn | ✅ | `static/css/style.css`, rasmlar va video galereya |
+
+---
+
+### 🎤 Taqdimot rejasi (5–7 daqiqa)
+
+1. **Kirish (30 soniya):**
+   - Loyiha mavzusi: **Fitnes Klub Boshqaruv Tizimi** (Variant №12).
+   - Texnologiyalar: Django 5.2, SQLite, Django REST Framework, Pillow, pytest, HTML/CSS.
+2. **Loyiha tuzilishi (1 daqiqa):**
+   - `fitness_app/` — asosiy loyiha sozlamalari (`settings.py`, `urls.py`).
+   - `fitness/` — asosiy ilova: 4 ta bog'liq model (`Specialty`, `Trainer`, `Member`, `Session`), formalar (`ModelForm`), custom middleware (`TimingMiddleware`), DRF serializer/viewset, pytest testlari.
+3. **Jonli namoyish (3 daqiqa):**
+   - Bosh sahifa (`/`) — statistika kartalari va yaqin mashg'ulotlar.
+   - Himoyalangan sahifaga kirib ko'rsatish (`/trainers/`) → login sahifasiga yo'naltirish → login/register qilish.
+   - CRUD: yangi trener/a'zo/mashg'ulot qo'shish, detail sahifasini ochish, tahrirlash va o'chirish.
+   - Admin panel (`/admin/`) va DRF Browsable API (`/api/fitness/`).
+4. **Eng katta qiyinchilik va yechim (1 daqiqa):**
+   - *1-qiyinchilik:* `Trainer.specialty` maydonini oddiy `CharField` dan `ForeignKey(Specialty)` ga o'tkazishda eski matnli yozuvlar (`"Yoga"`) `IntegrityError` berdi. **Yechim:** Eski ma'lumotlarni tozalab, yangi migratsiya qo'llandi va `select_related('specialty')` bilan N+1 muammosi bartaraf etildi.
+   - *2-qiyinchilik:* Django 5 da `/logout/` havolasi `HTTP 405` xato berdi. **Yechim:** Django 5 xavfsizlik talabiga ko'ra logout tugmasi `POST` metodi va `{% csrf_token %}` bilan forma ko'rinishiga o'tkazildi.
+5. **Savol-javob (1 daqiqa):**
+   - *Nega `select_related` ishlatdingiz?* — N+1 SQL so'rov muammosini oldini olib, bitta JOIN so'rovda ma'lumot olish uchun.
+   - *`ModelForm` ning afzalligi?* — Model maydonlaridan avtomatik forma va validatsiya yaratadi.
+   - *`.gitignore` nima uchun kerak?* — `env/`, `db.sqlite3`, `media/` va kesh fayllar GitHub'ga yuklanib ketmasligi uchun.

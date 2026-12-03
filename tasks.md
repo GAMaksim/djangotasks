@@ -57,7 +57,7 @@ deactivate
 | 12 | Django REST Framework | ✅ |
 | 13 | Testlash (pytest) | ✅ |
 | 14 | Kichik loyiha | ✅ |
-| 15 | Yakuniy loyiha | ⬜ |
+| 15 | Yakuniy loyiha | ✅ |
 
 ---
 
